@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_edit_group"
+        android:title="Sửa tên nhóm"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_delete_group"
+        android:title="Xóa nhóm"
+        app:showAsAction="never" />
+</menu>

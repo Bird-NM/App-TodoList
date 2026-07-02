@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="6dp"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="1dp"
+    app:strokeColor="@color/strokeColor"
+    app:strokeWidth="1dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="14dp">
+
+        <com.google.android.material.checkbox.MaterialCheckBox
+            android:id="@+id/cbComplete"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            app:buttonTint="#018786"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvTaskTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:text="Design mobile app UI"
+            android:textColor="@color/textPrimary"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@+id/cbComplete"
+            app:layout_constraintEnd_toStartOf="@+id/ivPriority"
+            app:layout_constraintStart_toEndOf="@+id/cbComplete"
+            app:layout_constraintTop_toTopOf="@+id/cbComplete" />
+
+        <ImageView
+            android:id="@+id/ivPriority"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:contentDescription="Priority"
+            android:src="@android:drawable/button_onoff_indicator_on"
+            app:layout_constraintBottom_toBottomOf="@+id/tvTaskTitle"
+            app:layout_constraintEnd_toStartOf="@+id/btnDeleteTask"
+            app:layout_constraintTop_toTopOf="@+id/tvTaskTitle"
+            app:tint="@color/priorityHigh" />
+
+        <ImageButton
+            android:id="@+id/btnDeleteTask"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Delete task"
+            android:src="@android:drawable/ic_menu_delete"
+            app:layout_constraintBottom_toBottomOf="@+id/tvTaskTitle"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/tvTaskTitle"
+            app:tint="@color/gray400" />
+
+        <TextView
+            android:id="@+id/tvTaskDescription"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="Create a clean layout for the todo application."
+            android:textColor="@color/gray500"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/tvTaskTitle"
+            app:layout_constraintTop_toBottomOf="@+id/tvTaskTitle" />
+
+        <TextView
+            android:id="@+id/tvAssignedTo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="👤 Người làm: Nguyễn Văn A"
+            android:textColor="#E73D85D9"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/tvTaskTitle"
+            app:layout_constraintTop_toBottomOf="@+id/tvTaskDescription" />
+
+        <TextView
+            android:id="@+id/tvTaskGroupName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="👥 Nhóm: Tên Nhóm"
+            android:textColor="#FF9800"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/tvTaskTitle"
+            app:layout_constraintTop_toBottomOf="@+id/tvAssignedTo" />
+
+        <LinearLayout
+            android:id="@+id/llMeta"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/tvTaskDescription"
+            app:layout_constraintTop_toBottomOf="@+id/tvTaskGroupName">
+
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:contentDescription="Deadline"
+                android:src="@drawable/ic_calendar"
+                app:tint="@color/gray400" />
+
+            <TextView
+                android:id="@+id/tvDeadline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:text="2026-06-10 09:00"
+                android:textColor="@color/gray500"
+                android:textSize="12sp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tvPriority"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:text="High"
+                android:textColor="@color/priorityHigh"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pending"
+                android:textColor="@color/gray500"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>
